@@ -1,11 +1,18 @@
+Forked
 
+# Re-eddi (eddi-chan)
+なんEとほぼ同等の技術スタックを用いてCloudflare workers上に5ch型掲示板を作ろうのレポジトリです
 
-# Re-eddi (eddi-chan)　
-なんEとほぼ同等の技術スタックを用いてCloudflare workers上にエッジ型の掲示板を作ろうというレポジトリです
+## インストール方法
+### 事前条件
+事前にNode.jsとRustをインストールしている必要があります
 
-## ダウンロード必須
-Node.js
-Rust
+### 手順
+1. wrangler.toml.sampleをwrangler.tomlに名前変更して適切な箇所を埋める
+   - いずれもCloudflareのサイト上もしくはwrangler CLIで取得できます
+2. `npx wrangler d1 execute zerochedge-d1 --file=./src/schema.sql`でDB初期化
+   - 現在src/migrationsフォルダ内にある複数のフォルダのup.sqlも日付順に実行しないと動作しません
+3. `npx wrangler deploy`でデプロイ
 
 ## ライセンス
 現状ではAGPLです
